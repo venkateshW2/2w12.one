@@ -333,6 +333,9 @@ async function main() {
     html: await render('not-found.ejs', { ...base, currentPath: '/404' })
   });
 
+  // ---- pages made in Hisaab, one file each in data/reels ----
+  pages.push(...(await require('../lib/reels').pages({ render, base, root: ROOT, view, origin: ORIGIN })));
+
   pages.forEach((p) => {
     write(p.out, p.html);
     console.log(`  ${String(Math.round(p.html.length / 1024)).padStart(4)} KB  /${p.out.replace(/index\.html$/, '')}`);
