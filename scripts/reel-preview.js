@@ -1,4 +1,4 @@
-// hisaab-kit 2
+// hisaab-kit 1
 // Builds one page from standard input, for the preview and the PDF in Hisaab.
 // Usage: node scripts/reel-preview.js <out folder> < page.json
 const fs = require('fs');
@@ -18,7 +18,7 @@ async function main() {
   const base = { navProfiles: [{ name: profile.name, slug: profile.slug, token: null, user_id: 1 }], navIsAdmin: false, loggedIn: false };
   const l = locals(reel, { base, profile, socials, origin: 'https://2w12.one', preview: true });
   for (const [tpl, rel] of [['reel.ejs', 'index.html'], ['reel-print.ejs', 'print/index.html']]) {
-    const abs = path.join(process.argv[2], `@${profile.slug}`, reel.slug, rel);
+    const abs = path.join(process.argv[2], 'r', reel.slug, rel);
     fs.mkdirSync(path.dirname(abs), { recursive: true });
     fs.writeFileSync(abs, await ejs.renderFile(path.join(VIEWS, tpl), l, { views: [VIEWS] }));
   }
