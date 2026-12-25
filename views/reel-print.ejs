@@ -1,98 +1,86 @@
-<%# hisaab-kit 1 — the same page as a PDF. Only Hisaab builds this one; it is never on the site. %>
+<%# hisaab-kit 7 — the same sheet as a PDF, on A4 with his name on top. Only Hisaab builds this one; it is never on the site. %>
 <%
-  var a4 = reel.kind !== 'Showreel';
-  var meta = function (w) { return [w.role, w.who].filter(Boolean).join(' · '); };
+  reel = pdf; // the parts that belong in the PDF
+  var INK = { black: ['#ffffff', '#161616'], green: ['#ffffff', '#0b4a30'], blue: ['#ffffff', '#1d2f9c'], red: ['#ffffff', '#9c1c1f'], night: ['#121212', '#f4f4f2'] }, ink = INK[reel.ink] || INK.green;
+  var lines = function (t) { return (t || '').split('\n').map(function (x) { return x.replace(/^[\s•-]+/, '').trim(); }).filter(Boolean); };
+  var join = function (l) { return l.filter(Boolean).join(', '); };
   var seen = {}; reel.blocks.forEach(function (b) { if (b.type === 'works') b.works.forEach(function (w) { seen[w.url || w.title] = 1; }); });
   // Works already shown as cards are not printed twice for the player.
   var blocks = reel.blocks.filter(function (b) { return b.type !== 'player' || b.works.some(function (w) { return !seen[w.url || w.title]; }); });
+  var lk = (socials.filter(function (s) { return s.label === 'LinkedIn'; })[0] || {}).url, bare = function (u) { return u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); };
+  var home = '2w12.one/@' + profile.slug, to = function (w) { return w.url ? 'href="' + escapeFn(w.url) + '"' : ''; };
+  var tri = '<svg class="tri" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>', name = function (w) { return (w.plays ? tri : '') + escapeFn(w.title); };
+  var cols = function (n) { return n < 3 ? 2 : n === 4 ? 2 : n > 9 ? 4 : 3; };
 %>
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title><%= profile.name %> — <%= reel.title %></title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="UTF-8"><title><%= who %>, <%= reel.title %></title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
 <style>
-  @page { size: <%= a4 ? '210mm 297mm' : '13.333in 7.5in' %>; margin: 0; }
+  @page { size: 210mm 297mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  html, body { background: #0c0c0c; color: #e8e6e1; font-family: Inter, Helvetica, Arial, sans-serif; }
-  a { color: inherit; text-decoration: none; }
-  .mono { font-family: 'JetBrains Mono', Menlo, monospace; text-transform: uppercase; letter-spacing: .13em; }
-  .acc { color: #c98a3f; } .mut { color: #9a968e; }
-  .btn { display: inline-block; background: #c98a3f; color: #0c0c0c; font-weight: 600; border-radius: 1.2mm; }
-  img { display: block; object-fit: cover; background: #141414; }
-<% if (a4) { %>
-  body { font-size: 9.4pt; line-height: 1.5; }
-  table.sheet { width: 100%; border-collapse: collapse; } .sheet > thead td { height: 15mm; } .sheet > tfoot td { height: 14mm; } .sheet > tbody > tr > td { padding: 0 18mm; }
-  .name { font-size: 25pt; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; color: #fff; } .line { font-size: 12.5pt; font-weight: 500; margin-top: 1.5mm; }
-  .reach { margin-top: 3mm; font-size: 8.8pt; } .reach span + span::before { content: '  ·  '; white-space: pre; }
-  .brief { margin-top: 5mm; white-space: pre-line; } h2 { font-size: 13pt; color: #fff; margin: 8mm 0 3mm; letter-spacing: -.01em; break-after: avoid; }
-  .w { break-inside: avoid; padding: 2.1mm 0; border-top: .2mm solid #232323; display: grid; grid-template-columns: 14mm 1fr; } .w b { color: #fff; font-size: 10pt; font-weight: 600; } .w .r { font-size: 9pt; } .w .n { color: #b8b5ae; font-size: 8.8pt; }
-  .g { break-inside: avoid; margin-bottom: 4mm; } .g .mono { font-size: 7pt; margin-bottom: 1.4mm; } .g li { list-style: none; margin-bottom: 1.3mm; break-inside: avoid; } .g li b { color: #fff; font-weight: 500; } .g li span { color: #b8b5ae; }
-  .pic { width: 100%; border-radius: 1mm; }
-  .cs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 7mm; } .c { display: grid; grid-template-columns: 40mm 1fr; gap: 3.2mm; align-items: start; break-inside: avoid; } .c img { width: 40mm; aspect-ratio: 16/9; border-radius: .7mm; } .c b { display: block; color: #fff; font-size: 9.4pt; line-height: 1.3; font-weight: 600; } .c .r { font-size: 8pt; line-height: 1.35; margin-top: .5mm; } .c .h { font-size: 7.8pt; line-height: 1.35; }
-  .two { columns: 2; column-gap: 9mm; font-size: 8.7pt; line-height: 1.45; } .one h2 { margin: 6mm 0 3mm; }
-<% } else { %>
-  .pg { width: 13.334in; height: 7.49in; padding: 16mm 19mm 13mm; break-after: page; overflow: hidden; display: flex; flex-direction: column; position: relative; } .pg:last-child { break-after: auto; }
-  .ft { margin-top: auto; display: flex; justify-content: space-between; font-size: 8.5pt; color: #86837c; padding-top: 4mm; }
-  .cover { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16mm; flex: 1; min-height: 0; align-items: center; } .cover h1 { font-size: <%= reel.title.length > 34 ? 34 : 44 %>pt; letter-spacing: -.035em; line-height: 1.04; color: #fff; text-wrap: balance; }
-  .cover .mono { font-size: 9pt; margin-bottom: 6mm; } .cover p { font-size: 13.5pt; line-height: 1.55; margin-top: 7mm; color: #d0cdc7; white-space: pre-line; } .cover .btn { font-size: 12pt; padding: 3mm 6mm; margin-top: 8mm; }
-  .mos { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; } .mos img { width: 100%; aspect-ratio: 16/9; border-radius: 1mm; }
-  h2 { font-size: 21pt; letter-spacing: -.02em; color: #fff; margin-bottom: 6mm; }
-  .gr { display: grid; gap: 6mm; flex: 1; align-content: center; } .c3 { grid-template-columns: repeat(3, 84mm); justify-content: space-between; } .c2 { grid-template-columns: repeat(2, 1fr); gap: 5mm 10mm; }
-  .card { min-width: 0; display: block; } .card .im { position: relative; } .card img { width: 100%; aspect-ratio: 16/9; border-radius: 1mm; } .c2 .card { display: grid; grid-template-columns: 1.55fr 1fr; gap: 5mm; }
-  .play { position: absolute; left: 2.5mm; bottom: 2.5mm; width: 8mm; height: 8mm; border-radius: 9mm; background: #c98a3f; display: flex; align-items: center; justify-content: center; } .play svg { width: 3.4mm; fill: #0c0c0c; margin-left: .5mm; }
-  .card b { display: block; color: #fff; font-size: 12.5pt; font-weight: 600; line-height: 1.25; margin-top: 2.6mm; } .c2 .card b { margin-top: 0; font-size: 14pt; } .card .r { font-size: 10pt; color: #c98a3f; margin-top: .8mm; } .card .h { font-size: 9.5pt; color: #9a968e; margin-top: .5mm; } .card .n { font-size: 9.8pt; line-height: 1.45; color: #cfccc6; margin-top: 1.6mm; }
-  .big { display: grid; grid-template-columns: 1.75fr 1fr; gap: 12mm; align-items: center; flex: 1; } .big img { width: 100%; aspect-ratio: 16/9; border-radius: 1.4mm; } .big b { font-size: 26pt; line-height: 1.12; letter-spacing: -.02em; margin: 0; } .big .r { font-size: 14pt; margin-top: 3mm; } .big .h { font-size: 12pt; } .big .n { font-size: 12.5pt; line-height: 1.55; margin-top: 5mm; }
-  .txt { font-size: 15pt; line-height: 1.6; max-width: 230mm; white-space: pre-line; color: #d8d5cf; }
-  .fc { columns: 2; column-gap: 16mm; font-size: 11.5pt; line-height: 1.5; } .fc .g { break-inside: avoid; margin-bottom: 6mm; } .fc .mono { font-size: 8pt; margin-bottom: 2mm; } .fc li { list-style: none; margin-bottom: 1.8mm; } .fc b { color: #fff; font-weight: 500; } .fc span { color: #b8b5ae; }
-  .li { display: grid; grid-template-columns: 18mm 1fr 1.2fr; gap: 5mm; padding: 2.3mm 0; border-top: .2mm solid #232323; font-size: 11.5pt; } .li b { color: #fff; font-weight: 600; }
-  .end { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 14mm; align-items: center; } .end img { width: 62mm; height: 62mm; border-radius: 50%; object-position: top; } .end h2 { font-size: 32pt; margin: 0; } .end p { font-size: 13.5pt; line-height: 1.55; color: #d0cdc7; margin: 4mm 0 7mm; max-width: 170mm; white-space: pre-line; } .end .rows { font-size: 13pt; line-height: 1.9; }
-<% } %>
-</style></head>
-<body<% if (a4 && reel.kind !== 'CV') { %> class="one"<% } %>>
-<%
-  var lk = profile.linkedin_url, bare = function (u) { return (u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); };
-  var facts = function (b) { %><% (b.groups || []).forEach(function (g) { %><div class="g"><div class="mono acc"><%= g.title %></div><ul><% g.rows.forEach(function (f) { %><li><b><%= f.title %></b><% if (f.year) { %> <span><%= f.year %></span><% } %><% if (f.text) { %><br><span><%= f.text %></span><% } %></li><% }) %></ul></div><% }) %><% };
-%>
-<% if (a4) { %>
+  :root { --paper: <%= ink[0] %>; --ink: <%= ink[1] %>; }
+  html, body { background: var(--paper); color: var(--ink); font: 400 9.6pt/1.36 'Anek Latin', 'Helvetica Neue', Arial, sans-serif; }
+  a { color: inherit; text-decoration: none; } ul, ol { list-style: none; } img { display: block; width: 100%; object-fit: cover; } .u { text-decoration: underline; text-decoration-thickness: .4pt; text-underline-offset: .2em; }
+  /* A table repeats its head and foot, which gives every page of a longer PDF its margins. */
+  .sheet { width: 210mm; border-collapse: collapse; } .sheet > thead td, .sheet > tfoot td { height: 11mm; } .sheet > tbody > tr > td { padding: 0 13mm; vertical-align: top; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 43mm; gap: 0 9mm; }
+  h1 { font-weight: 700; font-stretch: 82%; font-size: 38pt; line-height: .86; letter-spacing: -.018em; margin-left: -.03em; }
+  .top { align-items: end; margin-bottom: 6.5mm; } .what { margin-top: 1.8mm; font-weight: 500; font-size: 13pt; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; } .brief { margin-top: 1.6mm; font-size: 10.2pt; line-height: 1.38; white-space: pre-line; text-wrap: pretty; } .reach { font-size: 9.2pt; line-height: 1.52; } .reach b { font-weight: 600; } .go { display: inline-block; margin-top: 2.4mm; font-weight: 600; font-size: 10.6pt; }
+  h2 { font-weight: 600; font-stretch: 88%; font-size: 13.5pt; line-height: 1.1; margin-bottom: 2.6mm; } h3 { font-weight: 600; font-size: 9.8pt; line-height: 1.22; } .tri { width: .6em; height: .72em; margin-right: .4em; fill: currentColor; display: inline-block; }
+  .grid p, .cap > span, .also a > span { text-wrap: pretty; } .part { margin-bottom: 6.5mm; } .im { display: block; position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 1mm; background: color-mix(in srgb, var(--ink) 10%, var(--paper)); } .im img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .lead { display: block; break-inside: avoid; } .lead .cap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 5mm; margin-top: 2.6mm; } .lead h3 { font-size: 12pt; } .lead .say { font-size: 13pt; line-height: 1.2; text-wrap: pretty; } .lead + .lead, .lead + .grid { margin-top: 6mm; }
+  .grid { display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); gap: 4.6mm 4mm; } .grid > a, .grid > div { break-inside: avoid; } .grid h3 { margin-top: 1.7mm; } .grid p { font-size: 8.6pt; line-height: 1.3; }
+  .rows .item { display: grid; grid-template-columns: 11mm minmax(0, 1fr); gap: 3mm; padding: 1.4mm 0; break-inside: avoid; } .rows.pics .item { grid-template-columns: 31mm minmax(0, 1fr); gap: 4mm; }
+  .creds { columns: 2; column-gap: 7mm; } .side .creds { columns: 1; } .creds .item { display: block; break-inside: avoid; padding-bottom: 2.2mm; font-size: 8.8pt; line-height: 1.3; } .creds.pics .item { display: grid; grid-template-columns: 17mm minmax(0, 1fr); gap: 2.6mm; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 50mm; gap: 10mm; } .fc { display: grid; gap: 5.5mm; } .full .fc { columns: 2; display: block; column-gap: 10mm; } .full .fc .g { margin-bottom: 5mm; } .g li { margin-bottom: 1.9mm; break-inside: avoid; } .g b { font-weight: 600; } .g dd { padding-left: 3mm; text-indent: -3mm; } .g dd::before { content: '– '; } .g h2 { break-after: avoid; }
+  .also h2 { margin-bottom: 2.4mm; } .also h3 { font-size: 9.2pt; margin-bottom: 1.6mm; } .ag { margin-bottom: 4.2mm; } .also a { display: grid; grid-template-columns: 16.5mm minmax(0, 1fr); gap: 2.2mm; padding: .9mm 0; font-size: 7.7pt; line-height: 1.22; } .also a b { display: block; font-weight: 600; font-size: 8.3pt; line-height: 1.16; } .also .im img:not([src*=youtube]) { object-position: 50% 25%; } .also .ag:first-of-type a:first-of-type { display: block; } .also .ag:first-of-type a:first-of-type b { margin-top: 1.2mm; }
+  .roomy .top { margin-bottom: 9mm; } .roomy .lead + .grid { margin-top: 10mm; } .roomy .grid { row-gap: 9mm; } .roomy .ag { margin-bottom: 7mm; } .roomy .also a { padding: 1.5mm 0; }
+  .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; break-inside: avoid; } .foot .mail { font-weight: 600; font-stretch: 80%; font-size: 23pt; line-height: 1; letter-spacing: -.015em; text-decoration-thickness: .035em; text-underline-offset: .14em; }
+</style></head><body>
+<% var pic = function (w) { %><span class="im"><% if (w.cover) { %><img src="<%= w.cover %>" alt=""><% } %></span><% };
+  var lead = function (w) { %><a class="lead item" <%- to(w) %>><% pic(w); %><span class="cap"><span><h3><%- name(w) %></h3><%= join([w.role, w.year]) %></span><% if (w.note) { %><span class="say"><%= w.note %></span><% } %></span></a><% };
+  var grid = function (l, c) { %><div class="grid" style="--c:<%= c %>"><% l.forEach(function (w) { %><a class="item" <%- to(w) %>><% pic(w); %><h3><%- name(w) %></h3><p><%= join([w.role, w.year]) %></p></a><% }) %></div><% };
+  var part = function (b) { if (b.type === 'contact' || blocks.indexOf(b) < 0) return; %>
+  <div class="part"><% if (b.title) { %><h2><%= b.title %></h2><% } %>
+    <% if (b.type === 'player') { lead(b.works[0]); if (b.works.length > 1) grid(b.works.slice(1), cols(b.works.length - 1)); }
+    else if (b.works && b.size === 'list') { %><div class="rows <%= b.pics ? 'pics' : '' %>"><% b.works.forEach(function (w) { %><div class="item"><% if (b.pics) pic(w); else { %><span><%= w.year %></span><% } %><div><h3><a <%- to(w) %>><%= w.title %></a></h3><%= join([w.role, w.who, b.pics && w.year]) %><% if (w.note) { %><p><%= w.note %></p><% } %></div></div><% }) %></div><% }
+    else if (b.works && b.size === 'credits') { %><div class="creds <%= b.pics ? 'pics' : '' %>"><% b.works.forEach(function (w) { %><a class="item" <%- to(w) %>><% if (b.pics) pic(w); %><span><h3><%= w.title %></h3><%= join([w.role, w.year]) %><% if (w.who) { %><br><%= w.who %><% } %></span></a><% }) %></div><% }
+    else if (b.works && b.size === 'big') b.works.forEach(lead);
+    else if (b.works) grid(b.works, { two: 2, three: 3 }[b.size] || 4);
+    if (b.type === 'text') { %><p style="white-space:pre-line"><%= b.text %></p><% }
+    if (b.type === 'picture' && b.url) { %><img src="<%= b.url %>" alt="" style="border-radius:1mm"><% }
+    if (b.type === 'facts') { %><div class="fc"><% (b.groups || []).forEach(function (g) { %><div class="g"><h2><%= g.title %></h2><ul><% g.rows.forEach(function (f) { var l = lines(f.text); %><li><b><%= f.title %></b><%= f.year ? ', ' + f.year : '' %><% if (l.length > 1) { l.forEach(function (x) { %><dd><%= x %></dd><% }) } else if (l.length) { %><p><%= l[0] %></p><% } %></li><% }) %></ul></div><% }) %></div><% } %>
+  </div><% }; %>
 <table class="sheet"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td>
-  <div class="name"><%= profile.name %></div><div class="line acc"><%= reel.title %></div>
-  <div class="reach mut"><% if (reel.city) { %><span><%= reel.city %></span><% } %><% if (profile.email) { %><span><a href="mailto:<%= profile.email %>"><%= profile.email %></a></span><% } %><% if (reel.phone) { %><span><%= reel.phone %></span><% } %><span><a href="<%= reel.online ? shareUrl : 'https://2w12.one/@' + profile.slug %>"><%= reel.online ? bare(shareUrl) : '2w12.one/@' + profile.slug %></a></span><% if (lk) { %><span><a href="<%= lk %>"><%= bare(lk) %></a></span><% } %></div>
-  <% if (reel.brief) { %><p class="brief"><%= reel.brief %></p><% } %>
-  <% blocks.forEach(function (b) { if (b.type === 'contact') return; %>
-    <% if (b.title) { %><h2><%= b.title %></h2><% } else if (b.works) { %><h2>Selected work</h2><% } else { %><div style="height:7mm"></div><% } %>
-    <% if (b.works && (b.size === 'list' || reel.kind === 'CV')) { b.works.forEach(function (w) { %><div class="w"><span class="mut"><%= w.year %></span><div><b><% if (w.url) { %><a href="<%= w.url %>"><%= w.title %></a><% } else { %><%= w.title %><% } %></b><div class="r acc"><%= meta(w) %></div><% if (w.note) { %><div class="n"><%= w.note %></div><% } %></div></div><% }) } else if (b.works) { %><div class="cs"><% b.works.forEach(function (w) { %><a class="c" <% if (w.url) { %>href="<%= w.url %>"<% } %>><% if (w.cover) { %><img src="<%= w.cover %>" alt=""><% } else { %><span></span><% } %><div><b><%= w.title %></b><div class="r acc"><%= w.role %></div><div class="h mut"><%= [w.who, w.year].filter(Boolean).join(' · ') %></div></div></a><% }) %></div><% } %>
-    <% if (b.type === 'text') { %><p style="white-space:pre-line"><%= b.text %></p><% } %>
-    <% if (b.type === 'picture' && b.url) { %><img class="pic" src="<%= b.url %>" alt=""><% } %>
-    <% if (b.type === 'facts') { %><div class="<%= reel.kind === 'CV' ? '' : 'two' %>"><% facts(b); %></div><% } %>
-  <% }) %>
+  <div class="split top"><div><h1><%= who %></h1><p class="what"><%= reel.title %></p><% if (reel.credits) { %><p><%= reel.credits %></p><% } %><% if (reel.brief) { %><p class="brief"><%= reel.brief %></p><% } %><% if (reel.online) { %><a class="u go" href="<%= shareUrl %>"><%= reel.works.some(function (w) { return w.plays; }) ? 'Watch it all in one place' : 'See this page online' %>: <%= bare(shareUrl) %></a><% } %></div>
+    <div class="reach"><% if (reel.for) { %><b>For <%= reel.for %></b><br><% } %><% if (reel.city) { %><%= reel.city %><br><% } %><% if (reel.phone) { %><%= reel.phone %><br><% } %><% if (profile.email) { %><a href="mailto:<%= profile.email %>"><%= profile.email %></a><br><% } %><% if (lk) { %><a href="<%= lk %>"><%= bare(lk) %></a><% } %></div></div>
+  <div class="<%= reel.also ? 'split' : '' %>" id="with"><div id="left">
+  <% reel.rows.forEach(function (row) { if (row.full) { %><div class="full"><% part(row.full); %></div><% return; } %><div class="<%= row.main.length && row.side.length ? 'cols' : '' %>"><div><% row.main.forEach(part); %></div><div class="side"><% row.side.forEach(part); %></div></div><% }) %>
+  </div><% if (reel.also) { %><aside class="also" id="also"><h2><%= reel.also.title %></h2><% reel.also.groups.forEach(function (g) { %><div class="ag"><% if (g.title) { %><h3><%= g.title %></h3><% } %><% g.works.forEach(function (w) { %><a <%- to(w) %>><% pic(w); %><span><b><%= w.title %></b><%= join([w.role, w.year]) %></span></a><% }) %></div><% }) %></aside><% } %></div>
+  <div class="foot" id="foot"><% if (profile.email) { %><a class="u mail" href="mailto:<%= profile.email %>"><%= profile.email %></a><% } %><a class="u" href="https://<%= home %>"><span id="more">All my work</span>: <%= home %></a></div>
 </td></tr></tbody></table>
-<% } else {
-  var foot = function () { %><div class="ft"><span><%= profile.name %></span><span><%= reel.online ? bare(shareUrl) : '2w12.one/@' + profile.slug %></span></div><% };
-  var tri = '<span class="play"><svg viewBox="0 0 24 24"><polygon points="5,3 21,12 5,21"/></svg></span>';
-  var covers = []; reel.works.forEach(function (w) { if (w.cover && covers.indexOf(w.cover) < 0) covers.push(w.cover); });
-%>
-<section class="pg"><div class="cover"><div><div class="mono acc"><%= profile.name %><% if (reel.for) { %> · For <%= reel.for %><% } %></div><h1><%= reel.title %></h1><% if (reel.brief) { %><p><%= reel.brief %></p><% } %><% if (reel.online) { %><a class="btn" href="<%= shareUrl %>">Watch it at <%= bare(shareUrl) %></a><% } %></div>
-  <div class="mos"><% covers.slice(0, covers.length >= 8 ? 8 : covers.length >= 6 ? 6 : 4).forEach(function (c) { %><img src="<%= c %>" alt=""><% }) %></div></div><% foot(); %></section>
-<% blocks.forEach(function (b) {
-  if (b.works) {
-    var per = b.type === 'player' ? 6 : { big: 1, two: 4, three: 6, list: 9 }[b.size] || 4;
-    // A last page with one lonely card is joined to the page before it, where there is room.
-    for (var k = 0; k < b.works.length; k += per) { var v = b.works.slice(k, k + per); %>
-<section class="pg"><% if (b.title || per > 1) { %><h2><%= b.title || 'Selected work' %></h2><% } %>
-      <% if (per === 1) { var w = v[0]; %><div class="card big"><a class="im" href="<%= w.url %>"><img src="<%= w.cover %>" alt=""><% if (w.plays) { %><%- tri %><% } %></a><div><b><%= w.title %></b><div class="r"><%= w.role %></div><div class="h"><%= [w.who, w.year].filter(Boolean).join(' · ') %></div><% if (w.note) { %><div class="n"><%= w.note %></div><% } %></div></div>
-      <% } else if (per === 9) { v.forEach(function (w) { %><div class="li"><span class="mut"><%= w.year %></span><b><% if (w.url) { %><a href="<%= w.url %>"><%= w.title %></a><% } else { %><%= w.title %><% } %></b><span class="acc"><%= meta(w) %></span></div><% }); %>
-      <% } else { %><div class="gr <%= per === 6 ? 'c3' : 'c2' %>"><% v.forEach(function (w) { %><a class="card" <% if (w.url) { %>href="<%= w.url %>"<% } %>><div class="im"><img src="<%= w.cover %>" alt=""><% if (w.plays) { %><%- tri %><% } %></div><div><b><%= w.title %></b><div class="r"><%= w.role %></div><div class="h"><%= [w.who, w.year].filter(Boolean).join(' · ') %></div><% if (w.note && per === 4) { %><div class="n"><%= w.note %></div><% } %></div></a><% }) %></div><% } %>
-<% foot(); %></section>
-<%  } } else if (b.type === 'text') { %><section class="pg"><% if (b.title) { %><h2><%= b.title %></h2><% } %><div class="txt"><%= b.text %></div><% foot(); %></section>
-<% } else if (b.type === 'picture' && b.url) { %><section class="pg"><% if (b.title) { %><h2><%= b.title %></h2><% } %><img src="<%= b.url %>" alt="" style="max-width:100%;max-height:140mm;object-fit:contain;align-self:flex-start"><% if (b.text) { %><div class="h mut" style="margin-top:3mm"><%= b.text %></div><% } %><% foot(); %></section>
-<% } else if (b.type === 'facts') { %><section class="pg"><% if (b.title) { %><h2><%= b.title %></h2><% } %><div class="fc"><% facts(b); %></div><% foot(); %></section>
-<% } else if (b.type === 'contact') { %><section class="pg"><div class="end"><% if (profile.avatar_url) { %><img src="<%= profile.avatar_url %>" alt=""><% } else { %><span></span><% } %><div><h2><%= b.title || profile.name %></h2><p><%= b.text || profile.tagline %></p><div class="rows"><% if (profile.email) { %><div><a class="acc" href="mailto:<%= profile.email %>"><%= profile.email %></a></div><% } %><% if (reel.phone) { %><div><%= reel.phone %></div><% } %><div><a href="https://2w12.one/@<%= profile.slug %>">2w12.one/@<%= profile.slug %></a></div><% if (lk) { %><div><a href="<%= lk %>"><%= bare(lk) %></a></div><% } %></div></div></div><% foot(); %></section>
-<% } }) %>
-<% } %>
 <script>
-  // Pictures go into the PDF as JPEG. As they are, a page of posters is several MB.
-  addEventListener('load', function () { document.querySelectorAll('img').forEach(function (i) {
-    if (!i.naturalWidth || new URL(i.src).origin !== location.origin || /\.jpe?g$/i.test(i.src)) return;
-    try { var k = Math.min(1, 1000 / i.naturalWidth), c = document.createElement('canvas'); c.width = i.naturalWidth * k; c.height = i.naturalHeight * k; var x = c.getContext('2d'); x.fillStyle = '#141414'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); i.src = c.toDataURL('image/jpeg', .84); } catch (e) {}
+  addEventListener('load', function () { document.fonts.ready.then(function () {
+    // A one-pager is one page: it gets a little smaller, and then the last works give way to the link to all of them.
+    if (<%= reel.one ? 'true' : 'false' %>) { var h = 297 / 25.4 * 96 - 2, w = document.querySelector('.sheet'), z = 1, cut = 0, all = function (q, e) { return [].slice.call((e || document).querySelectorAll(q)); }, tall = function () { return document.body.getBoundingClientRect().height; }, over = function () { return tall() > h; }, size = function (n) { z = n; w.style.zoom = z; w.style.width = 'calc(210mm / ' + z + ')'; };
+      // The strip at the side is never the reason that the page gets smaller: it gives up pictures first, from its longest group.
+      var al = document.getElementById('also'), lf = document.getElementById('left'), most = function (l, q) { return l.sort(function (a, b) { return all(q, b).length - all(q, a).length; })[0]; };
+      while (al && over()) { var inner = lf.lastElementChild.getBoundingClientRect().bottom, last = al.lastElementChild.getBoundingClientRect().bottom; if (last <= inner) break; var g = most(all('.ag', al), 'a'), as = g ? all('a', g) : []; if (as.length > 1) as[as.length - 1].remove(); else if (all('.ag', al).length > 1) al.lastElementChild.remove(); else { al.remove(); al = null; document.getElementById('with').className = ''; } }
+      while (z > .74 && over()) size(z - .02);
+      while (over() && cut < 200) { var l = most(all('.part').filter(function (p) { return all('.item', p).length > 1; }), '.item'); if (!l) break; all('.item', l).pop().remove(); cut++; }
+      while (over() && cut < 300) { var li = all('.g li'); if (li.length < 3) break; li.pop().remove(); cut++; }
+      if (cut) document.getElementById('more').textContent = 'More work';
+      // How to reach him stands at the foot of the sheet. Room that is left goes above it, and first a little to the pictures and words.
+      while (!cut && z < 1.12) { var was = z; size(z + .01); if (over()) { size(was); break; } }
+      // Room that is still left opens up the rows.
+      if (!cut) { w.classList.add('roomy'); if (over()) w.classList.remove('roomy'); }
+      // Safari and Chrome measure a page made smaller differently, so the room is tried out, not worked out.
+      var ft = document.getElementById('foot'), t0 = tall(), left = h - t0; if (left > 6) { ft.style.marginTop = '20px'; var one = (tall() - t0) / 20 || 1, m = (left - 3) / one; ft.style.marginTop = m + 'px'; while (over() && m > 0) { m -= 4; ft.style.marginTop = m + 'px'; } } }
+    // Pictures go into the PDF as JPEG. As they are, a page of posters is several MB.
+    // Only where the file is made (Chrome): in the Mac window a picture changed like this sometimes stayed empty.
+    if (window.parent === window && /Chrome\//.test(navigator.userAgent)) all2().forEach(function (i) { if (!i.naturalWidth || new URL(i.src).origin !== location.origin || /\.jpe?g$/i.test(i.src)) return;
+      try { var k = Math.min(1, 1100 / i.naturalWidth), c = document.createElement('canvas'); c.width = i.naturalWidth * k; c.height = i.naturalHeight * k; var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); i.src = c.toDataURL('image/jpeg', .86); } catch (e) {} });
+    function all2() { return [].slice.call(document.querySelectorAll('img')); }
   }); });
 </script>
 </body></html>
