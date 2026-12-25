@@ -3,7 +3,7 @@
   "kind": "Showreel",
   "slug": "test-reel",
   "for": "",
-  "brief": "Line one\nLine two",
+  "brief": "New brief",
   "blocks": [
     {
       "title": "",
@@ -113,8 +113,6 @@
       "title": "The work",
       "type": "works",
       "text": "",
-      "on": "web",
-      "pics": false,
       "size": "four",
       "works": [
         {
@@ -189,13 +187,14 @@
           "start": 0,
           "play": 0
         }
-      ]
+      ],
+      "on": "web",
+      "pics": false
     },
     {
       "title": "",
       "type": "works",
       "text": "",
-      "pics": false,
       "size": "two",
       "works": [
         {
@@ -222,7 +221,8 @@
           "start": 0,
           "play": 0
         }
-      ]
+      ],
+      "pics": false
     },
     {
       "title": "",
