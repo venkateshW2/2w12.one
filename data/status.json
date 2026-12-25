@@ -4,24 +4,30 @@
       "label": "Built",
       "body": "Pipe instruments for a composer",
       "note": null,
-      "sort_order": 40
+      "sort_order": 50
     },
     {
       "label": "Software",
       "body": "Custom tools for artists — SonifyV1, Wall Harp Designer",
       "note": null,
-      "sort_order": 30
+      "sort_order": 40
     },
     {
       "label": "Current",
       "body": "Film mixing, spatial audio, AI music workflows",
       "note": null,
-      "sort_order": 20
+      "sort_order": 30
     },
     {
       "label": "Labs",
       "body": "Audio classification & analysis tools",
       "note": "[experimental]",
+      "sort_order": 20
+    },
+    {
+      "label": "",
+      "body": "New line",
+      "note": null,
       "sort_order": 10
     }
   ]
