@@ -1,0 +1,242 @@
+{
+  "title": "Sound for <b>ads</b>",
+  "kind": "Showreel",
+  "slug": "test-reel",
+  "for": "",
+  "brief": "Line one\nLine two",
+  "blocks": [
+    {
+      "title": "",
+      "type": "player",
+      "text": "",
+      "size": "two",
+      "works": [
+        {
+          "title": "Tata: Untamed Kaziranga Edition",
+          "year": 2022,
+          "role": "Music, sound design and mix",
+          "note": "A note for this page",
+          "url": "https://www.youtube.com/watch?v=Lul-yt7ksuE",
+          "who": "Brand film, Tata Motors",
+          "cover": "/images/projects/TaTa.webp",
+          "audio": "",
+          "start": 20,
+          "play": 65
+        },
+        {
+          "title": "Jindal Steel: The Steel of India",
+          "year": 2024,
+          "role": "Sonic production and mix",
+          "note": "Recorded steel and turned it into instruments for the music.",
+          "url": "https://www.youtube.com/watch?v=UvGwIFVUK7M",
+          "who": "Ad film",
+          "cover": "/images/projects/Jindal.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Tata Sierra.ev vs Tal Moreeb",
+          "year": 2026,
+          "role": "Sound design and mix",
+          "note": "Sound design and mix for a film shot on the dunes of the UAE.",
+          "url": "https://www.youtube.com/watch?v=qmdqrZ4Cq3w",
+          "who": "Brand film, Tata Motors",
+          "cover": "https://img.youtube.com/vi/qmdqrZ4Cq3w/hqdefault.jpg",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Hero Xtreme 160R 4V",
+          "year": 2024,
+          "role": "Music production, sound design",
+          "note": "Music production, sound design, recording and mix.",
+          "url": "https://www.youtube.com/watch?v=lQrLECvxWCE",
+          "who": "Ad film, Hero MotoCorp",
+          "cover": "/images/projects/HeroExtreme.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Hyundai Kona Electric",
+          "year": 2022,
+          "role": "Music, sound design and mix",
+          "note": "Music, sound design and film mix, ready for broadcast.",
+          "url": "https://www.youtube.com/watch?v=7pCgqaagQyo&list=PLu715x0E8GkIYd01kLN2ZjxiOkkfUJD2h&index=14",
+          "who": "Ad film, Hyundai",
+          "cover": "/images/projects/Hyndai.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Signature",
+          "year": 2024,
+          "role": "Sound design, music mix and film mix",
+          "note": "Music mix, sound design and film mix.",
+          "url": "https://youtu.be/3KxoebBVyio?si=8oFodmtlM49GIbBx",
+          "who": "Ad film",
+          "cover": "https://img.youtube.com/vi/3KxoebBVyio/hqdefault.jpg",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Schirkoa: In Lies We Trust",
+          "year": 2024,
+          "role": "Music supervisor, score editor",
+          "note": "Instrument design, sampling, vocal design and score editing. NETPAC Award for Best Asian Film, IFFR 2024.",
+          "url": "https://www.youtube.com/watch?v=pTHbdXAZcPU",
+          "who": "Feature film, Dissidenz and Red Cigarette Media",
+          "cover": "/images/projects/Schirkoa.webp",
+          "audio": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%3Aplaylists%3A2295913140%3Fsecret_token%3Ds-cpBzDFhuipu",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Extra film",
+          "year": null,
+          "role": "",
+          "note": "",
+          "url": "https://youtu.be/PhNJ34l5NFo",
+          "who": "",
+          "cover": "https://img.youtube.com/vi/PhNJ34l5NFo/hqdefault.jpg",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        }
+      ]
+    },
+    {
+      "title": "The work",
+      "type": "works",
+      "text": "",
+      "on": "web",
+      "pics": false,
+      "size": "four",
+      "works": [
+        {
+          "title": "Jindal Steel: The Steel of India",
+          "year": 2024,
+          "role": "Sonic production and mix",
+          "note": "Recorded steel and turned it into instruments for the music.",
+          "url": "https://www.youtube.com/watch?v=UvGwIFVUK7M",
+          "who": "Ad film",
+          "cover": "/images/projects/Jindal.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Tata: Untamed Kaziranga Edition",
+          "year": 2022,
+          "role": "Music, sound design and mix",
+          "note": "Original music, sound design and final mix.",
+          "url": "https://www.youtube.com/watch?v=Lul-yt7ksuE",
+          "who": "Brand film, Tata Motors",
+          "cover": "/images/projects/TaTa.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Tata Sierra.ev vs Tal Moreeb",
+          "year": 2026,
+          "role": "Sound design and mix",
+          "note": "Sound design and mix for a film shot on the dunes of the UAE.",
+          "url": "https://www.youtube.com/watch?v=qmdqrZ4Cq3w",
+          "who": "Brand film, Tata Motors",
+          "cover": "https://img.youtube.com/vi/qmdqrZ4Cq3w/hqdefault.jpg",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Hero Xtreme 160R 4V",
+          "year": 2024,
+          "role": "Music production, sound design",
+          "note": "Music production, sound design, recording and mix.",
+          "url": "https://www.youtube.com/watch?v=lQrLECvxWCE",
+          "who": "Ad film, Hero MotoCorp",
+          "cover": "/images/projects/HeroExtreme.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Hyundai Kona Electric",
+          "year": 2022,
+          "role": "Music, sound design and mix",
+          "note": "Music, sound design and film mix, ready for broadcast.",
+          "url": "https://www.youtube.com/watch?v=7pCgqaagQyo&list=PLu715x0E8GkIYd01kLN2ZjxiOkkfUJD2h&index=14",
+          "who": "Ad film, Hyundai",
+          "cover": "/images/projects/Hyndai.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Signature",
+          "year": 2024,
+          "role": "Sound design, music mix and film mix",
+          "note": "Music mix, sound design and film mix.",
+          "url": "https://youtu.be/3KxoebBVyio?si=8oFodmtlM49GIbBx",
+          "who": "Ad film",
+          "cover": "https://img.youtube.com/vi/3KxoebBVyio/hqdefault.jpg",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "works",
+      "text": "",
+      "pics": false,
+      "size": "two",
+      "works": [
+        {
+          "title": "The Bandits of Golak, Star Wars: Visions",
+          "year": 2023,
+          "role": "Music producer and editor",
+          "note": "Episode 7 of Star Wars: Visions Volume 2. Score production, editing and stem mix.",
+          "url": "https://www.youtube.com/watch?v=n8Qpo2eKerQ",
+          "who": "Animated short, Disney+",
+          "cover": "/images/projects/BOG.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        },
+        {
+          "title": "Sound Trippin",
+          "year": 2013,
+          "role": "Chief sound designer, engineer and music producer",
+          "note": "Travelled across India to record local sounds and instruments, and turned them into songs. Sampling, instrument design, production.",
+          "url": "https://open.spotify.com/album/1vhnLbPaq0bgMfmVAARYAB?si=IL2AIYFmQGmUZ-7Jm3P2DQ",
+          "who": "TV series, MTV India",
+          "cover": "/images/projects/SoundTrippin.webp",
+          "audio": "",
+          "start": 0,
+          "play": 0
+        }
+      ]
+    },
+    {
+      "title": "",
+      "type": "text",
+      "text": "How I work"
+    },
+    {
+      "title": "",
+      "type": "contact",
+      "text": ""
+    }
+  ],
+  "photo": true,
+  "until": "",
+  "credits": "",
+  "made": "2026-12-25 11:22"
+}

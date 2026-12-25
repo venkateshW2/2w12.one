@@ -1,5 +1,5 @@
-// hisaab-kit 1
-// The page Hisaab makes at /r/<name>/: one player that runs through every work,
+// hisaab-kit 4
+// The page Hisaab makes at /@handle/<name>/: one player that runs through every work,
 // and a window for watching a single one.
 (function () {
   var W = window.REEL || [];
@@ -10,6 +10,15 @@
     if (w.kind === 'soundcloud') return w.widgetUrl.replace('visual=false', 'visual=true').replace('show_artwork=false', 'show_artwork=true') + '&auto_play=true';
     return '';
   };
+
+  // ---- a page with a last day closes itself ----
+  var main = $('main'), until = main && main.dataset.until;
+  if (until && window.parent === window) { var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    if (t > until) { main.textContent = ''; var p = document.createElement('div'); p.className = 'py-32 text-center'; var h = document.createElement('h1'); h.className = 'text-2xl font-semibold text-white'; h.textContent = 'This page has ended'; var a0 = document.createElement('a'); a0.className = 'inline-block mt-6 text-accent'; a0.href = main.dataset.home; a0.textContent = 'See all the work'; p.append(h, a0); main.append(p); return; } }
+
+  // ---- his name stays in sight once the top has gone by ----
+  var bar = $('#bar'), hero = $('#hero');
+  if (bar && hero && window.IntersectionObserver) new IntersectionObserver(function (e) { var on = !e[0].isIntersecting; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; }); }).observe(hero);
 
   // ---- one work, in a window ----
   var box = $('#watch'), from = null, players = [];
@@ -30,6 +39,14 @@
   box.onclick = function (e) { if (e.target === box) close(); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.classList.contains('hidden')) close(); });
 
+  // ---- a row that slides ----
+  document.querySelectorAll('[data-strip]').forEach(function (root) {
+    var el = $('.strip', root), a = $('.sl', root), b = $('.sr', root);
+    var see = function () { var end = el.scrollWidth - el.clientWidth; a.disabled = el.scrollLeft < 8; b.disabled = el.scrollLeft > end - 8; a.parentNode.style.visibility = end > 8 ? '' : 'hidden'; };
+    var move = function (d) { el.scrollBy({ left: d * el.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    a.onclick = function () { move(-1); }; b.onclick = function () { move(1); }; el.addEventListener('scroll', see, { passive: true }); addEventListener('resize', see); see();
+  });
+
   // ---- the player ----
   var got = {};
   function script(u) { return got[u] = got[u] || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.append(s); }); }
@@ -40,6 +57,8 @@
     var list = (window.REEL_PLAYERS[+root.dataset.player] || []).map(function (i) { return W[i]; });
     if (!list.length) return;
     var stage = $('.reel-stage', root), poster = $('.poster', root), veil = $('.veil', root), vd = $('.vd', root), au = $('.au', root), sc = $('.sc', root), ytBox = $('.yt', root), vmBox = $('.vm', root);
+    // The coloured wave is as wide as the whole one, and shows only as far as the film has played.
+    var seek = $('.seek', root), wv2 = $('.wv2', root), fit = function () { wv2.style.width = seek.clientWidth + 'px'; }; fit(); addEventListener('resize', fit);
     var n = 0, on = false, started = false, busy = false, turn = 0, api = null, yt = null, vm = null, wg = null, loud = 1;
 
     var kinds = {
